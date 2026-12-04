@@ -1,0 +1,331 @@
+@font-face{font-family:Sora;src:url('./media/sora.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap}
+@font-face{font-family:'Noto Sans';src:url('./media/noto.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--font-sora:Sora,sans-serif;--font-noto-sans:'Noto Sans',sans-serif;--font-noto:'Noto Sans',sans-serif;--yellow:#ffe500;--ground:#080f21;--ink:#f7f8fc;--muted:#bac5d6;--focus:#63e2ec;background:var(--ground);color:var(--ink);font-family:'Noto Sans',sans-serif;scrollbar-color:var(--muted) var(--ground)}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select{font:inherit}a{text-underline-offset:5px}.site-header a{color:inherit}.site-header .site-button{color:#080f21}button,a,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}svg{flex-shrink:0}::selection{background:var(--yellow);color:var(--ground)}:focus-visible{outline:3px solid var(--focus);outline-offset:5px}[id]{scroll-margin-top:112px}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;padding:12px 20px;background:var(--yellow);color:var(--ground);transform:translateY(-160%)}.skip-link:focus{transform:none}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:20;background:linear-gradient(#050a14b3,transparent)}
+.nav-inner{max-width:1440px;margin:auto;min-height:104px;padding:12px 40px;display:grid;grid-template-columns:1fr 120px 1fr;gap:24px;align-items:center}
+.site-header nav{display:flex;align-items:center;gap:28px}.site-header nav>a,.nav-menu>summary{font-size:.875rem;font-weight:750;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;cursor:pointer}.site-header nav>a:hover,.nav-menu>summary:hover{color:var(--yellow)}
+.site-logo{display:flex;align-items:center;justify-content:center}.site-logo img{width:112px;height:80px;object-fit:contain}.nav-actions{display:flex;justify-content:flex-end;align-items:center;gap:16px}.site-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 24px;background:var(--yellow);border-radius:12px;color:#080f21;text-decoration:none;font-size:.875rem;font-weight:800;text-transform:uppercase}.site-button:hover{background:#fff05c}.site-button:active{background:#eed500}
+.nav-menu{position:relative}.nav-menu>summary{list-style:none;padding:14px 0}.nav-menu>summary::-webkit-details-marker{display:none}.nav-menu>summary::after{content:'';display:inline-block;width:6px;height:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:0 0 3px 8px}.nav-popover{position:absolute;top:100%;left:0;min-width:180px;background:#121e30;border:1px solid #354154;border-radius:12px;padding:12px;display:grid;gap:4px}.nav-popover a{padding:10px;text-decoration:none;font-size:.875rem}.nav-popover a:hover{background:#23344e}.mobile-menu{display:none}
+.original-scope{font-family:'Noto Sans',sans-serif}.original-scope [class*='__className']{font-family:'Noto Sans',sans-serif}
+#start h1{font-family:Sora,sans-serif;letter-spacing:.025em}#start .hero-content{padding-bottom:76px}#start{min-height:760px;min-height:100svh}#start>div.relative{min-height:760px;min-height:100svh}#start video{display:block}#start .tcb-dock{position:relative;opacity:1;transform:none;visibility:visible}#start .tcb{cursor:pointer}#start .tcb-slot{min-height:44px}#start .video-toggle{position:absolute;right:24px;bottom:20px;z-index:12;border:1px solid #f7f8fc99;border-radius:8px;padding:10px 14px;min-height:44px;background:#080f21d9;color:#f7f8fc;font-size:.8125rem}#start .video-toggle:hover{background:#203247}
+#social-proof .trust-bar-animate{opacity:1;transform:none}#social-proof{background:#080f21}#social-proof .tc-marquee:hover{animation-play-state:paused}#social-proof .tc-marquee{animation-play-state:running}
+.integration-cta{background:var(--ground)}.integration-cta .fade-in-view{opacity:1;transform:none}.integration-cta .offer-outline{background:transparent;color:#ffe500;border:2px solid #ffe500;box-shadow:none}.integration-cta .offer-outline:hover{background:#ffe5001a}
+#termin-1 .cta-action-stack{display:flex;flex-direction:column;align-items:stretch;width:min-content;max-width:100%;gap:12px;flex-shrink:0}
+#termin-1 .cta-action-stack>a{white-space:nowrap}
+#termin-1 .cta-action-hint{margin:0;text-align:center;width:100%}
+@media(min-width:640px){#termin-1 .cta-heading-action{align-items:flex-start}#termin-1 .cta-heading-action>p{margin-top:12px}}
+#erlebnis .action button{cursor:pointer}#erlebnis .action button:hover{background:#fff05c}#erlebnis .action button:active{background:#eed500}
+#page-feedback:empty{display:none}#page-feedback{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:30;max-width:calc(100% - 32px);padding:12px 20px;border:1px solid #46566d;border-radius:12px;background:#121e30;color:#f7f8fc;font-size:.875rem;box-shadow:0 6px 24px #0005}
+@media(max-width:1100px){.nav-inner{grid-template-columns:110px 1fr;padding:12px 24px}.nav-inner>nav{display:none}.site-logo{grid-column:1;grid-row:1}.nav-actions{grid-column:2;grid-row:1}.mobile-menu{display:block}.mobile-menu>summary{list-style:none;display:flex;padding:12px;cursor:pointer}.mobile-menu>summary::-webkit-details-marker{display:none}.mobile-menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.mobile-menu nav{position:absolute;top:100%;left:20px;right:20px;padding:20px;background:#121e30;border:1px solid #354154;border-radius:12px;display:grid;gap:8px}.mobile-menu nav a{padding:10px}}
+@media(max-width:700px){.nav-inner{min-height:84px;padding:8px 16px;gap:12px;grid-template-columns:84px 1fr}.site-logo img{width:84px;height:66px}.nav-actions{gap:4px}.site-button{padding:12px 14px;font-size:.75rem;min-height:44px}#start .hero-content{padding-bottom:90px}#start h1{font-size:clamp(1.75rem,7vw,2.5rem);line-height:1.2}#start .video-toggle{right:16px;bottom:16px}#start .tcb-dock{flex-wrap:wrap}#start .hero-content>div{padding-inline:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}#social-proof .tc-marquee{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:24px}#social-proof [aria-hidden=true]{display:none}}
+
+.nav-contact{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:#63e2ec}.nav-contact:last-of-type{color:#63dfb2}.nav-contact svg{width:22px;height:22px}.nav-contact:hover{color:#ffe500}
+@media(max-width:1100px){.nav-contact{display:none}}
+#start a[href="#planung"],.integration-cta a[href="#planung"]{color:#080f21}
+
+.site-header.is-scrolled{background:#080f21;border-bottom:1px solid #354154}
+/* Hero accents approved 24.11.2026; preserve control dimensions and focus. */
+.site-header.is-hero-visible .site-button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.site-header.is-hero-visible .site-button:hover{background:#f7f8fc14}
+.site-header.is-hero-visible .site-button:active{background:#f7f8fc26}
+#start a[aria-label="Verfügbarkeit prüfen"]{box-shadow:none}
+#start .tcb{background:#080f21e6;color:var(--ink);border-color:transparent}
+#start .tcb-count{color:var(--ink)}
+#start .tcb-sep{background:#f7f8fc4d}
+/* These card headings contain text only. Ordinary wrapping avoids a
+   WebKit text-wrap:pretty crash when users double the text size. */
+#erlebnis .combined .card h2{text-wrap:wrap}
+#calendar-original #persons-input-step1{min-width:calc(3ch + 8px)}
+/* Text enlargement: keep the approved calendar size at normal font size,
+   let content establish larger row/control heights when text grows. */
+#calendar-original .calendar-days{height:auto;min-height:228px;grid-template-rows:repeat(6,minmax(max-content,1fr))}
+#calendar-original .calendar-day{white-space:nowrap;line-height:1.2;padding-inline:2px;min-height:calc(1.2em + 8px)}
+#calendar-original .journey-book{height:auto;min-height:52px;line-height:1.5}
+#calendar-original .calendar-today{height:auto;min-height:36px;line-height:1.3}
+#calendar-original .calendar-weekdays{height:auto;min-height:24px;line-height:1.3}
+#calendar-original .calendar-navigation{grid-template-columns:minmax(56px,max-content) minmax(0,1fr) minmax(56px,max-content)}
+@container event-panel (max-width:420px){
+ #calendar-original .calendar-days{min-height:270px}
+ #calendar-original .calendar-navigation{grid-template-columns:minmax(48px,max-content) minmax(0,1fr) minmax(48px,max-content)}
+}
+@media(max-width:700px){
+ #spielwelten .world:not(.is-open) .world-toggle{position:relative;inset:auto;display:flex;align-items:center;min-height:4.75rem;padding:20px 68px 20px 20px}
+ #spielwelten .world:not(.is-open) .closed-title{position:static;display:block}
+ #spielwelten .world.is-open{min-height:max(22.5rem,calc(17em + 88px))}
+}
+#calendar-original .booking-calendar-change-hint{line-height:1.53846154}
+.event-page #calendar-original .calendar-legend{line-height:1.42857143}
+#calendar-original .calendar-today{white-space:nowrap}
+/* Screen 02: keep the complete story and four benefits in the desktop view.
+   Use the available height for pictures and spacing; text may grow naturally. */
+@media(min-width:1181px){
+ #erlebnis .experience{grid-template-columns:1fr 1fr;gap:40px;margin-bottom:24px}
+ #erlebnis .experience .panel-title{font-size:clamp(2rem,2.5vw,2.75rem);margin-bottom:12px}
+ #erlebnis .facts{margin:16px 0;padding:12px 0;gap:16px}
+ #erlebnis .facts h2{margin-bottom:4px}
+ #erlebnis .decision-row{gap:12px}
+ #erlebnis .combined .action button{min-height:56px;padding:16px 24px}
+ #erlebnis .card img{height:clamp(96px,calc(50svh - 360px),180px);aspect-ratio:auto;object-position:center 35%}
+ #erlebnis .combined .card-copy{padding:16px}
+ /* 104px navigation + 24px heading gap, minus 56px section top padding. */
+ #erlebnis .combined{min-block-size:calc(100svh - 72px);padding-bottom:24px}
+}
+@media(min-width:1181px) and (max-height:950px){
+ #erlebnis .facts{margin-block:12px;padding-block:8px;row-gap:12px}
+ #erlebnis .group-photo{max-height:320px;width:auto;max-width:100%;margin-inline:auto}
+}
+/* The measured reserve is outside the two visible panels. */
+/* Screen 10: only section spacing changes; both panels keep their layout.
+   104px navigation + 24px heading gap, minus 64px section top padding. */
+@media(min-width:1181px){
+ #angebot .inquiry{min-block-size:calc(100svh - 64px);padding-bottom:24px}
+ #angebot .intro{margin-bottom:clamp(24px,calc(20svh - 156px),56px)}
+}
+#organisation .planning-reserve{display:block;min-width:0}
+/* Three time groups = standard, earlier and later alternatives (Screen 07).
+   Preserve every control and label; tighten only the expanded desktop spacing. */
+@media(min-width:1181px){
+ #calendar-original:has([data-time-selector] > div > :nth-child(3)) .calendar-navigation{margin-top:4px}
+ #calendar-original:has([data-time-selector] > div > :nth-child(3)) [data-calendar-legend]{padding-block:8px}
+ #calendar-original:has([data-time-selector] > div > :nth-child(3)) .journey-book-slot{margin-top:8px}
+ #calendar-original:has([data-time-selector] > div > :nth-child(3)) .calendar-body{padding-block:6px 12px}
+}
+@container event-panel (max-width:340px){
+ #calendar-original .calendar-body{padding-inline:clamp(2px,calc(24px - .75em),12px)}
+ #calendar-original .calendar-days{column-gap:clamp(1px,calc(10px - .3125em),5px)}
+ .event-page #calendar-original .calendar-legend{line-height:1.53846154}
+}
+
+/* Mobile refinement, 21 November: natural document flow and visible context.
+   Screen 04 (organisation/pricing) deliberately has no overrides here. */
+.mobile-slot-summary,.mobile-calendar-return,.mobile-preferences-optional,.mobile-phone-hours,.mobile-world-chevron{display:none}
+#organisation #planung{scroll-margin-top:128px}
+@media(max-width:900px){
+ #organisation .planning-reserve{min-height:0}
+ #calendar-original .mobile-slot-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;padding:12px 0 16px;border-top:1px solid #354154}
+ #calendar-original .mobile-slot-summary p{display:grid;gap:4px;margin:0;font-size:.875rem;line-height:1.5;color:var(--muted)}
+ #calendar-original .mobile-slot-summary strong{color:var(--ink);font-size:1rem}
+ #calendar-original .mobile-slot-summary button{background:none;color:var(--focus);border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 0;font-size:.875rem}
+ #calendar-original [data-time-slot]{min-height:44px;height:auto;padding-block:10px}
+ #calendar-original .calendar-today{min-height:44px;font-size:.75rem}
+ #calendar-original .booking-calendar-people button{min-width:44px;min-height:44px}
+ #calendar-original .calendar-days{min-height:288px}
+ #preferences-original .mobile-preferences-optional{display:inline-block;margin-left:12px;font-family:'Noto Sans',sans-serif;font-size:.8125rem;font-weight:400;vertical-align:middle;color:var(--muted)}
+ #preferences-original [data-movement-caption]{position:static;display:block;width:auto;max-width:none;transform:none;translate:none;visibility:visible;opacity:1;padding:6px 0 0;border:0;background:none;box-shadow:none;color:var(--muted);font-size:.8125rem;line-height:1.4;text-align:center;white-space:normal}
+ #preferences-original [data-language] input+span{display:flex;flex-direction:column;aspect-ratio:auto;padding:8px 4px;gap:8px}
+ #preferences-original [data-language-flag]{position:relative;inset:auto;display:block;width:44px;height:30px;flex-shrink:0}
+ #preferences-original [data-language-flag]::after{display:none}
+ #preferences-original [data-language-caption]{position:static;display:block;opacity:1;translate:none;transition:none;padding:0;font-size:.8125rem;line-height:1.4;color:var(--ink);text-align:center}
+ #preferences-original .mobile-calendar-return{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:16px;padding:12px 16px;border:1px solid #52647d;border-radius:8px;background:transparent;color:var(--focus);font-size:.9375rem;font-weight:650}
+}
+@media(max-width:700px){
+ /* Natural top clearance lets enlarged hero text grow below the navigation. */
+ #start>div.relative{padding-top:max(112px,calc(3em + 32px))}
+ /* Flexible ratings remain readable when the user enlarges text. */
+ #start .tcb{max-width:100%;height:auto;min-height:44px;flex-wrap:wrap;justify-content:center;row-gap:4px;padding-block:8px}
+ #start .tcb-extra{min-width:0;max-width:100%}
+ #start .tcb-count{white-space:normal;overflow:visible;text-overflow:clip}
+ #start .tcb-google .tcb-extra{display:flex;flex-wrap:wrap;justify-content:center}
+ #erlebnis .voices{display:grid;grid-template-columns:1fr;margin:12px 0 0;gap:0;padding:4px 14px;background:#fff;border-radius:12px}
+ #erlebnis .voices .comment-bubble:nth-child(n){margin:0;padding:10px 0;border-radius:0;background:transparent;box-shadow:none;gap:12px}
+ #erlebnis .voices .comment-bubble+.comment-bubble{border-top:1px solid #dfe4ea}
+ #erlebnis .voices .comment-body{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
+ #erlebnis .voices .rating{grid-column:1;grid-row:2;margin:0}
+ #erlebnis .voices blockquote{grid-column:1/-1;margin:0 0 2px;font-size:.875rem}
+ #erlebnis .voices figcaption{grid-column:2;grid-row:2;font-size:.75rem}
+ #spielwelten .world.is-open .symbol .tick{display:none}
+ #spielwelten .world.is-open .symbol .mobile-world-chevron{display:block}
+ #spielwelten .impressions .voices{gap:0}
+ #spielwelten .impressions .comment-bubble{margin:0;padding:14px 0;background:transparent;color:var(--ink);box-shadow:none;border-radius:0}
+ #spielwelten .impressions .comment-bubble+.comment-bubble{border-top:1px solid #354154}
+ #spielwelten .impressions figcaption{color:var(--muted)}
+ #spielwelten .impressions .comment-bubble::before{display:none}
+ #spielwelten .impressions .avatar{background:#fff;border-radius:50%}
+ #angebot .hours>dl{display:none}
+ #angebot .mobile-phone-hours{display:block;margin:0;font-size:1rem;line-height:1.7;font-variant-numeric:tabular-nums}
+ #seitenfuss .contact-grid{grid-template-columns:1fr;gap:0;border-block:1px solid #354154}
+ #seitenfuss .contact-item{padding:16px 0;gap:14px;border:0;border-radius:0;background:transparent}
+ #seitenfuss .contact-item+.contact-item{border-top:1px solid #354154}
+ #seitenfuss .contact-item>div{flex:1}
+ #seitenfuss .contact-item h2{margin-bottom:0}
+ #seitenfuss .contact-item a{min-height:44px}
+ #seitenfuss .contact-item .opening-time{min-height:32px}
+ #seitenfuss .footer-top{gap:28px}
+}
+/* Familiar green calendar, 24.11.2026. Local desktop page only. */
+#organisation #calendar-original{
+ --day-fill:#72c794;--day-text:#10251a;--few-fill:#285b41;--few-text:#e5f8ec;
+ --day-hover:#91d9ae;--few-hover:#326e50;--off-fill:#2b3240;--off-text:#bac5d6;
+ --cal-focus:#78dba0;
+}
+#organisation #calendar-original .booking-calendar-panel{color-scheme:dark;background:#111e33;color:#f7f8fc;border-color:#34465e}
+#organisation #calendar-original .calendar-range{accent-color:var(--cal-focus)}
+#organisation #calendar-original .calendar-range::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--cal-focus) var(--calendar-fill),#34465e var(--calendar-fill))}
+#organisation #calendar-original .calendar-range::-moz-range-track{background:#34465e}
+#organisation #calendar-original .calendar-range::-moz-range-progress{background:var(--cal-focus)}
+#organisation #calendar-original .calendar-range::-webkit-slider-thumb{background:var(--cal-focus);border-color:#111e33;box-shadow:0 0 0 1px var(--cal-focus)}
+#organisation #calendar-original .calendar-range::-moz-range-thumb{background:var(--cal-focus);border-color:#111e33;box-shadow:0 0 0 1px var(--cal-focus)}
+#organisation #calendar-original .booking-calendar-change-hint{color:#bac5d6}
+#organisation #calendar-original .booking-calendar-change-hint svg{color:var(--cal-focus)}
+#organisation #calendar-original .calendar-day::after,
+#organisation #calendar-original .calendar-key::after{content:none}
+#organisation #calendar-original .calendar-key{width:100%;height:10px;border:0;border-radius:3px;background:var(--day-fill);box-shadow:none}
+#organisation #calendar-original .calendar-key--limited{background:var(--few-fill)}
+#organisation #calendar-original .calendar-key--booked{background:var(--off-fill)}
+#organisation #calendar-original .calendar-day[aria-current=date] .calendar-day-number{outline:1px solid var(--cal-focus);outline-offset:3px;border-radius:50%}
+#organisation #calendar-original .calendar-day[aria-pressed=true],
+#organisation #calendar-original [data-time-slot][aria-pressed=true]:not(:disabled){background:#b2f3cb;color:#10251a;box-shadow:inset 0 0 0 2px #f1fff6;border-color:#b2f3cb;font-weight:750}
+#organisation #calendar-original :is(button,input):focus-visible{outline:2px solid var(--cal-focus);outline-offset:3px}
+#organisation #calendar-original .booking-calendar-error,
+#organisation #calendar-original [data-time-selector] [role=alert]{color:#ffb4ab}
+#organisation #calendar-original .booking-calendar-error button{color:inherit}
+#organisation #calendar-original input{caret-color:var(--cal-focus)}
+#organisation #calendar-original ::selection{background:#72c794;color:#10251a}
+@media(hover:hover){
+ #organisation #calendar-original .calendar-day[aria-pressed=true]:hover,
+ #organisation #calendar-original [data-time-slot][aria-pressed=true]:not(:disabled):hover{background:#caf9dd;color:#10251a;border-color:#caf9dd}
+}
+@media(forced-colors:active){
+ #organisation #calendar-original .calendar-day[aria-pressed=true],
+ #organisation #calendar-original [data-time-slot][aria-pressed=true]:not(:disabled){outline:2px solid Highlight;outline-offset:-2px}
+}
+/* End familiar green calendar. */
+
+/* Planning highlights, 24.11.2026: preserve yellow selection states. */
+#organisation #preferences-original [data-example-games-heading],
+#organisation #preferences-original h2[id$="-flexibility"]{color:#f7f8fc;font-weight:700}
+
+/* Match the first desktop CTA to the second CTA's type and button size. */
+@media(min-width:1181px){
+ #termin-1 .cta-heading-action>p{font-size:2.25rem;line-height:1.375;margin-top:9px}
+ #termin-1 .cta-action-stack>a{font-size:1.25rem;line-height:1.4;padding:20px 40px;gap:12px}
+ #termin-1 .cta-action-stack>a>svg{width:24px;height:24px}
+ #termin-1 .cta-action-hint{font-size:1rem;line-height:1.5}
+}
+
+/* Screen04 r101 integration */
+/* Preserve the selected desktop composition; mobile panels follow document flow. */
+#screen04-integrated .variant .s04-title{scroll-margin-top:128px}
+@media(max-width:1000px){
+ #screen04-integrated .variant .composition{padding:32px 20px;min-height:0;gap:28px}
+ #screen04-integrated .variant .s04-title{font-size:clamp(1.75rem,6vw,2.5rem);line-height:1.2}
+ #screen04-integrated .variant .reading-columns{grid-template-columns:minmax(0,1fr);gap:20px}
+ #screen04-integrated .variant .panel{padding:24px 20px;min-height:0;height:auto}
+ #screen04-integrated .variant .panel-heading{min-height:0;margin-bottom:20px;padding-bottom:0}
+ #screen04-integrated .variant .panel-heading h2{font-size:1.5rem}
+ #screen04-integrated .variant .org-groups{gap:28px;padding-top:0}
+ #screen04-integrated .variant .org-item{gap:12px}
+ #screen04-integrated .variant .org-item svg{width:28px;height:28px}
+ #screen04-integrated .variant .org-item h3{font-size:1.375rem;line-height:1.35}
+ #screen04-integrated .variant .org-item p{font-size:1rem;line-height:1.6;margin-top:10px}
+ #screen04-integrated .variant .rates .amount{font-size:2.25rem}
+ #screen04-integrated .variant .rates .featured-rate .amount{font-size:2.5rem}
+ #screen04-integrated .variant .rates tbody .group{font-size:1.125rem;white-space:normal}
+ #screen04-integrated .variant .rates .group-unit{display:block;margin-left:0;font-size:.875rem}
+ #screen04-integrated .variant .rates th,#screen04-integrated .variant .rates td{padding-inline:4px}
+ #screen04-integrated .variant .flat{font-size:1rem;gap:8px 16px}
+ #screen04-integrated .variant .drink-offer{height:auto;min-height:120px}
+ #screen04-integrated .variant .offer-yellow{min-height:120px;height:auto;flex-wrap:wrap;padding:16px;gap:12px}
+ #screen04-integrated .variant .offer-amount{font-size:3.25rem}
+ #screen04-integrated .variant .beverage-body{gap:24px}
+ #screen04-integrated .variant .drink-split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(64px,.7fr);grid-template-rows:auto auto;gap:24px 16px;flex:none}
+ #screen04-integrated .variant .drink-groups{grid-column:1;grid-row:1;gap:24px}
+ #screen04-integrated .variant .drink-partnership{grid-column:1/-1;grid-row:2}
+ #screen04-integrated .variant .drink-photo{grid-column:2;grid-row:1;height:auto;min-height:0;max-width:none}
+ #screen04-integrated .variant .drink-photo img{height:100%;inset:0;object-position:50% 50%}
+ #screen04-integrated .variant .drink-name,#screen04-integrated .variant .drink-detail{overflow-wrap:anywhere}
+}
+#screen04-integrated{line-height:normal}
+@media(max-width:1000px){
+ #screen04-integrated .prices{container:screen04-prices / inline-size}
+}
+/* When enlarged text makes adjacent price columns too narrow, keep each pair together. */
+@container screen04-prices (max-width:14em){
+ #screen04-integrated .variant .rates,#screen04-integrated .variant .rates thead,#screen04-integrated .variant .rates tbody{display:block}
+ #screen04-integrated .variant .rates tr{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:20px}
+ #screen04-integrated .variant .rates th,#screen04-integrated .variant .rates td{display:block;width:100%;text-align:left;padding:8px}
+ #screen04-integrated .variant .rates .group-unit{display:inline;margin-left:6px}
+ #screen04-integrated .variant .rates .featured-rate th{border-radius:12px 12px 0 0}
+ #screen04-integrated .variant .rates .featured-rate td{border-radius:0 0 12px 12px}
+}
+
+/* Panel 2: four images in one row, copy below. Philip 24.11.2026. */
+#erlebnis .cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#erlebnis .cards .card {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;align-items:start;background:none;border-radius:0;overflow:visible}
+#erlebnis .cards .card img {width:100%;height:clamp(100px,calc(28svh - 124px),190px);min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:14px}
+#erlebnis .cards .card-copy {padding:14px 0 0;align-self:start}
+#erlebnis .cards .card h2 {font-size:1.125rem;line-height:1.3;letter-spacing:-.025em;min-block-size:2.6em;margin-bottom:8px;display:block}
+#erlebnis .cards .card p {font-size:1rem;line-height:1.5}
+@media(max-width:1180px){
+ #erlebnis .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #erlebnis .cards .card img {height:auto;aspect-ratio:1.8}
+}
+@media(max-width:580px){
+ #erlebnis .cards {grid-template-columns:minmax(0,1fr)}
+ #erlebnis .cards .card h2 {min-block-size:0}
+}
+
+@media(min-width:1181px){
+ #erlebnis .combined{min-block-size:0;padding-top:24px;padding-bottom:20px}
+ #erlebnis .experience{margin-bottom:20px}
+}
+@media(min-width:1181px) and (max-height:950px){
+ #erlebnis .experience .panel-title{font-size:2rem;line-height:1.12;margin-bottom:8px}
+ #erlebnis .facts{margin-block:10px;padding-block:8px;gap:10px 16px}
+ #erlebnis .facts h2{margin-bottom:2px}
+ #erlebnis .decision-row{gap:8px}
+ #erlebnis .combined .action button{min-height:48px;padding:12px 24px}
+}
+@media(min-width:1181px) and (max-height:880px){
+ #erlebnis .combined{padding-block:8px}
+ #erlebnis .experience{margin-bottom:12px;gap:28px}
+ #erlebnis .facts{row-gap:6px}
+ #erlebnis .experience .panel-title{font-size:1.875rem}
+ #erlebnis .duration{font-size:1.125rem}
+ #erlebnis .description{font-size:.9375rem;line-height:1.4}
+ #erlebnis .facts p{font-size:.875rem;line-height:1.4}
+ #erlebnis .facts h2{font-size:.9375rem;line-height:1.3}
+ #erlebnis .mix{font-size:.9375rem;line-height:1.4}
+ #erlebnis .group-photo{max-height:250px}
+ #erlebnis .cards .card img{height:96px}
+ #erlebnis .cards .card-copy{padding-top:10px}
+ #erlebnis .cards .card h2{font-size:1.0625rem}
+ #erlebnis .cards .card p{font-size:.9375rem;line-height:1.4}
+}
+
+/* Motif framing: original images, geometric display only, 24.11.2026. */
+#erlebnis .cards .card img[src$="anlass-teambuilding.jpg"]{object-position:50% 38%}
+#erlebnis .cards .card img[src$="anlass-betriebsausflug-bogen.jpg"]{object-position:50% 20%}
+#erlebnis .cards .card img[src$="anlass-betriebsfeier.jpg"]{object-position:50% 8%}
+#erlebnis .cards .card img[src$="anlass-teamaktivitaet.jpg"]{object-position:50% 28%}
+
+/* Screen 2 accents approved 24.11.2026. Source: b0405.css / b05.css. */
+#erlebnis .mix{color:var(--muted)}
+#erlebnis .card-copy strong{color:var(--ink);font-weight:700}
+
+/* Screen 3 accents approved 24.11.2026; source: ccd04.css. */
+#spielwelten .world-detail ul{color:var(--ink)}
+@media(min-width:701px){
+ #spielwelten .trust>svg:first-child{width:32px;height:32px}
+ #spielwelten .trust strong{font-size:1.875rem}
+ #spielwelten .trust>svg[role=img]{width:118px;height:22px}
+}
+
+/* Screen 4 accents approved 24.11.2026; selected r101 only. */
+#screen04-integrated .variant-r101 .panel-heading h2{color:var(--ink)}
+#screen04-integrated .variant-r101 .org-item svg{stroke:var(--ink)}
+#screen04-integrated .variant-r101 .org-item:not(:nth-child(2)) .org-emphasis{color:var(--ink)}
+#screen04-integrated .variant-r101 .offer-yellow{background:transparent;color:var(--ink)}
+#screen04-integrated .variant-r101 .optional{color:var(--ink)}
+#screen04-integrated .variant-r101 .drink-group h3{color:var(--ink)}
+/* Reassurance beside the first intermediate booking CTA. */
+#termin-1 .cta-action-stack>a{box-shadow:none}
+#termin-1 .cta-action-hint{color:var(--ink)}
+#termin-1 .cta-hint-accent{color:var(--yellow)}
+
+/* Single price-row background avoids a seam in the scaled preview. */
+#screen04-integrated .variant-r101 .rates .featured-rate{background:var(--yellow);clip-path:inset(0 round 10px)}
+#screen04-integrated .variant-r101 .rates .featured-rate th,#screen04-integrated .variant-r101 .rates .featured-rate td{background:transparent}

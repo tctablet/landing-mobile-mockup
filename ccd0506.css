@@ -1,0 +1,204 @@
+/* One continuous local page: flow → prices → planning. */
+.event-page{--surface:#121e30;--line:#354154;--yellow:#ffe500;max-width:1440px;margin-inline:auto;padding:64px 40px 80px}
+.event-page .ccd05,.event-page .ccd06{max-width:none;margin:0;padding:0}
+.event-page .ccd05{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px 72px}
+.event-page h1,.event-page .planning-heading h2{font:800 clamp(2rem,3vw,2.75rem)/1.2 Sora,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.event-page h1{max-width:15ch}
+.event-page .steps{display:flex;flex-direction:column;gap:24px}
+.event-page .step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:20px}
+.event-page .step-mark{grid-row:span 2;margin:0;align-self:start}
+.event-page .step-mark::after{display:none}
+.event-page .step-icon{width:48px;height:48px;flex-basis:48px}
+.event-page .step h2{font-size:1.25rem;line-height:1.4;margin:0 0 8px}
+.event-page .step p{font-size:1rem;line-height:1.65;max-width:60ch}
+.event-page .preparation{grid-column:1/-1;display:block;border:0;margin:0;padding:0;max-width:78ch}
+.event-page .preparation p{font-size:.9375rem;line-height:1.7;max-width:none}
+.event-page .preparation p>strong:first-child{display:block;margin-bottom:4px;font-size:1rem}
+.event-page .ccd06{margin-top:48px}
+.price-panel{color:var(--ink);scroll-margin-top:24px}
+.price-panel .design{min-width:0}
+.price-panel p{margin:0}
+.price-panel .price-intro{margin-bottom:20px}
+.price-panel .price-intro h2{font:800 clamp(2rem,3vw,2.75rem)/1.2 Sora,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.price-panel .price-intro h2 span{color:var(--yellow)}
+.price-panel .price-intro p{font-size:1rem;line-height:1.6;color:var(--muted)}
+.price-panel .panel-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto;gap:0 32px;align-items:stretch}
+.price-panel .price-column,.price-panel .drinks,.price-panel .drink-surface{min-width:0;grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:0}
+.price-panel .price-column,.price-panel .drink-surface{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.price-panel .table-shell{min-width:0}
+.price-panel .rates{width:100%;height:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.price-panel .rates th,.price-panel .rates td{padding:16px 24px;text-align:left;line-height:1.4}
+.price-panel .rates th:first-child{width:48%}
+.price-panel .rates th:last-child,.price-panel .rates td{text-align:right}
+.price-panel .rates thead{background:var(--yellow);color:#080f21}
+.price-panel .rates thead th{font-size:.875rem;font-weight:750}
+.price-panel .rates tbody th{font-size:1.0625rem;font-weight:500}
+.price-panel .rates tbody strong{font:750 1.75rem/1.2 Sora,sans-serif;letter-spacing:-.025em}
+.price-panel .rates tbody tr:nth-child(even),.price-panel .drink-list li:nth-child(even){background:#1a283c}
+.price-panel .rates tbody tr:last-child strong{color:var(--yellow)}
+.price-panel .currency{font:600 1rem Sora,sans-serif}
+.price-panel .person-word{display:none}
+.price-panel .price-foot,.price-panel .drink-foot{padding:16px 24px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted);line-height:1.5}
+.price-panel .flat-rate,.price-panel .flat-rate p{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.price-panel .flat-rate strong{font:700 1.125rem/1.4 Sora,sans-serif;color:var(--ink)}
+.price-panel .drink-main{display:flex;flex-direction:column;min-width:0}
+.price-panel .drink-heading{padding:20px 24px;background:#202e40;border-bottom:1px solid var(--line)}
+.price-panel .drink-title-price{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.price-panel .drink-title-price h3{font:700 1.125rem/1.4 Sora,sans-serif;margin:0;letter-spacing:-.02em}
+.price-panel .drink-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price-panel .drink-price strong{font:750 2rem/1.2 Sora,sans-serif;color:var(--yellow)}
+.price-panel .drink-price>span,.price-panel .drink-detail{font-size:.8125rem;color:var(--muted)}
+.price-panel .drink-optional{font-size:.875rem;color:var(--muted);line-height:1.5;margin-top:8px}
+.price-panel .drink-selection{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr);flex:1;min-width:0}
+.price-panel .drink-list{display:flex;flex-direction:column;list-style:none;margin:0;padding:0;min-width:0}
+.price-panel .drink-list li{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;padding:12px 24px;min-height:56px;line-height:1.5}
+.price-panel .drink-name{font-size:1rem;font-weight:550}
+.price-panel .drink-detail{display:block}
+.price-panel .drink-photo{position:relative;min-width:0;overflow:hidden;margin:0}
+.price-panel .drink-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 53%}
+.price-panel .drink-foot{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.price-panel .drink-foot .tax{margin-left:auto;text-align:right}
+.ccd06 .planning{margin-top:64px;padding:0;border:0}
+.ccd06 .planning-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px 32px;margin-bottom:24px}
+.ccd06 .planning-heading h2 span{color:var(--yellow)}
+.ccd06 .planning-heading>p{font-size:1rem;line-height:1.6;color:var(--muted);margin:0;max-width:40ch}
+.ccd06 .booking-title{font:600 1rem/1.5 'Noto Sans',sans-serif;color:var(--muted);margin:0 0 16px}
+.ccd06 .process-booking-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;align-items:start}
+.ccd06 .process-booking-grid>*{min-width:0}
+.ccd06 #planung{scroll-margin-top:24px}
+.ccd06 .EventPreferences_examplesHeading__lpU_6{font-size:1rem;font-weight:700;line-height:1.4;margin:0}
+
+@media(max-width:1100px){
+ .event-page{padding:48px 28px 64px}
+ .event-page .ccd05{gap:32px 40px}
+ .price-panel .panel-grid,.ccd06 .process-booking-grid{gap:0 24px}
+ .price-panel .drink-selection{grid-template-columns:minmax(0,1fr) 120px}
+ .price-panel .drink-list li{padding-inline:16px}
+ .ccd06 .planning-heading{display:block}
+ .ccd06 .planning-heading>p{margin-top:12px;max-width:none}
+}
+@media(max-width:850px){
+ .event-page .ccd05{grid-template-columns:1fr;gap:28px}
+ .event-page h1{max-width:none}
+ .event-page .steps{gap:24px}
+ .event-page .ccd06{margin-top:36px}
+ .price-panel .panel-grid{grid-template-columns:1fr;gap:24px}
+ .price-panel .price-column,.price-panel .drinks,.price-panel .drink-surface{display:block;grid-row:auto}
+ .price-panel .drink-selection{grid-template-columns:minmax(0,1fr) minmax(140px,.8fr)}
+ .price-panel .rates th,.price-panel .rates td{padding-block:14px}
+ .ccd06 .process-booking-grid{grid-template-columns:1fr;gap:24px}
+ .ccd06 .planning{margin-top:48px}
+}
+@media(max-width:600px){
+ .event-page{padding:32px 20px 48px}
+ .event-page .step{grid-template-columns:40px minmax(0,1fr);column-gap:16px}
+ .event-page .step-icon{width:40px;height:40px;flex-basis:40px}
+ .price-panel .rates th,.price-panel .rates td,.price-panel .price-foot,.price-panel .drink-foot{padding-inline:16px}
+ .price-panel .drink-heading{padding:20px 16px}
+ .price-panel .drink-selection{grid-template-columns:1fr}
+ .price-panel .drink-photo{height:260px}
+ .price-panel .rates tbody strong{font-size:1.5rem}
+}
+/* Chosen organisation C; isolated from price/calendar and comparison tools. */
+.organisation-c{--bg:#080f21;line-height:normal}
+.event-page .organisation-c h1,.organisation-c h3{font-family:Sora,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.event-page .organisation-c h1{font-size:clamp(1.875rem,3.2vw,2.75rem);line-height:1.2;margin:0 0 40px;max-width:24ch;font-weight:800}
+.organisation-c h1 span{color:var(--yellow)}
+.organisation-c h3{font-size:1.1875rem;line-height:1.4;margin:0;font-weight:700}
+.organisation-c p{font-size:1rem;line-height:1.7;color:var(--muted);margin:12px 0 0;text-wrap:pretty}
+.organisation-c .point{min-width:0}
+.organisation-c .icon{display:block;width:36px;height:36px;fill:none;stroke:var(--yellow);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+.organisation-c .icon circle{fill:var(--bg)}
+.organisation-c .points{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 48px}
+.organisation-c .point-1{grid-row:span 2;background:var(--yellow);color:var(--bg);border-radius:16px;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.organisation-c .point-1 .icon{stroke:var(--bg);width:44px;height:44px;margin-bottom:24px}
+.organisation-c .point-1 h3{font-size:clamp(1.5rem,2.4vw,2rem);max-width:18ch}
+.organisation-c .point-1 p{color:#283022;max-width:38ch;margin-top:16px}
+.organisation-c .point-2,.organisation-c .point-3{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:20px;padding:24px 0}
+.organisation-c .point-2{padding-top:4px;border-bottom:1px solid var(--line)}
+.organisation-c .point-3{padding-bottom:4px}
+.organisation-c .point-2 .icon,.organisation-c .point-3 .icon{grid-row:span 2;margin:0}
+@media(max-width:1050px){.organisation-c .points{gap:0 28px}.organisation-c .point-1{padding:28px}}
+@media(max-width:800px){
+ .organisation-c .points{grid-template-columns:1fr;gap:24px}
+ .organisation-c .point-1{grid-row:auto}
+ .organisation-c .point-2{padding:0 0 24px}
+ .organisation-c .point-3{padding:0}
+}
+@media(max-width:500px){
+ .event-page .organisation-c h1{margin-bottom:28px}
+ .organisation-c h3{font-size:1.125rem}
+ .organisation-c .point-1{padding:24px}
+}
+
+/* Original planning proportions; preferences render the unchanged source component. */
+.ccd06 .process-booking-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+#preferences-original{font-family:'Noto Sans',sans-serif;font-size:16px;line-height:1.5;letter-spacing:normal}
+#preferences-original :is(h2,h3){font-family:inherit;text-wrap:wrap}
+#preferences-original h3{letter-spacing:normal}
+@media(max-width:900px){.ccd06 .process-booking-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Match the original calendar font; keep the preview notice outside the panel. */
+#calendar-original{font-family:'Noto Sans',sans-serif;font-size:16px;line-height:1.5;letter-spacing:normal}
+#calendar-original h3{font-family:inherit;text-wrap:wrap;letter-spacing:-.035em}
+.local-calendar-note,.local-calendar-confirmation{font-family:'Noto Sans',sans-serif;font-size:.875rem;line-height:1.5;color:#bac5d6;margin:0 0 12px}
+.local-calendar-confirmation{margin-top:12px}
+
+/* User-selected inactive action: always visible, no resizing of the calendar. */
+#calendar-original [data-booking-reserve]{visibility:visible;translate:none;scale:none}
+#calendar-original [data-booking-reserve]:disabled{opacity:.4;cursor:not-allowed}
+#calendar-original [data-booking-reserve]:not(:disabled){opacity:1}
+
+/* Distribute the available space between controls, hint and calendar. */
+#calendar-original .calendar-people-row{padding-block:10px 14px}
+#calendar-original .booking-calendar-change-hint{gap:8px;margin-top:5px;padding-bottom:8px;color:var(--yellow);font-size:13px;font-weight:600;line-height:20px}
+#calendar-original .booking-calendar-change-hint svg{width:18px;height:18px;margin-top:1px}
+#calendar-original .booking-calendar-header{position:relative;min-height:20px;padding:0}
+#calendar-original .booking-calendar-clear{position:absolute;top:3px;right:3px}
+#calendar-original .calendar-navigation{margin:26px 0 10px}
+@container event-panel (max-width:420px){#calendar-original .calendar-navigation{margin-top:24px}}
+
+/* Only the time area grows; the calendar grid keeps its original dimensions. */
+#calendar-original .local-slot-reveal{overflow:hidden;transition:height 280ms cubic-bezier(.16,1,.3,1)}
+#calendar-original .local-slot-reveal-content{display:flow-root}
+@media(prefers-reduced-motion:reduce){#calendar-original .local-slot-reveal{transition:none}}
+
+/* Chosen cyan A, 20 November: scoped to the combined working page. */
+.event-page #calendar-original{--day-fill:#25d9ff;--day-text:#092b35;--few-fill:#15566b;--few-text:#e1faff;--day-hover:#69e6ff;--few-hover:#1b6b83;--off-fill:#2b3240;--off-text:#bac5d6}
+.event-page #calendar-original :is(.calendar-day,[data-time-slot],.calendar-key){border-style:none;background-image:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.event-page #calendar-original .calendar-day,.event-page #calendar-original [data-time-slot]:is([data-time-state="available"],[data-time-state="limited"]):not(:disabled),.event-page #calendar-original .calendar-key{background:var(--day-fill);color:var(--day-text)}
+.event-page #calendar-original .calendar-day[data-state="limited"],.event-page #calendar-original [data-time-slot][data-time-state="limited"]:not(:disabled),.event-page #calendar-original .calendar-key--limited{background:var(--few-fill);color:var(--few-text)}
+.event-page #calendar-original .calendar-day:is([data-state="booked"],[data-state="loading"]),.event-page #calendar-original [data-time-slot]:disabled,.event-page #calendar-original [data-time-slot][data-time-state="checking"],.event-page #calendar-original .calendar-key--booked{background:var(--off-fill);color:var(--off-text)}
+.event-page #calendar-original .calendar-day[data-state="past"]{background:#111e33;color:#7d8da4;border-color:#111e33}
+.event-page #calendar-original .calendar-day[aria-pressed="true"],.event-page #calendar-original [data-time-slot][aria-pressed="true"]:not(:disabled){background:#ffe000;color:#172033;border-color:#ffe000}
+@media(hover:hover){
+ .event-page #calendar-original .calendar-day:not(:disabled):not([aria-pressed="true"]):hover,.event-page #calendar-original [data-time-slot]:not(:disabled):not([aria-pressed="true"]):hover{background:var(--day-hover);color:var(--day-text)}
+ .event-page #calendar-original .calendar-day[data-state="limited"]:not(:disabled):not([aria-pressed="true"]):hover,.event-page #calendar-original [data-time-slot][data-time-state="limited"]:not(:disabled):not([aria-pressed="true"]):hover{background:var(--few-hover);color:var(--few-text)}
+ .event-page #calendar-original .calendar-day[aria-pressed="true"]:hover,.event-page #calendar-original [data-time-slot][aria-pressed="true"]:not(:disabled):hover{background:#ffeb50;color:#172033;border-color:#ffeb50}
+}
+.event-page #calendar-original :is(.calendar-day,[data-time-slot]):focus-visible{outline:2px solid #ffffff;outline-offset:3px}
+
+/* Flat neon faces: no bright rim, no inset highlight. */
+.event-page #calendar-original :is(.calendar-day,[data-time-slot]){border-radius:6px}
+/* Move space from the upper controls to a larger availability legend. */
+.event-page #calendar-original .booking-calendar-header{min-height:20px}
+.event-page #calendar-original .calendar-people-row{padding-block:6px}
+.event-page #calendar-original .calendar-navigation{margin-top:12px}
+/* Chosen legend A: wide colour bands above the labels. */
+.event-page #calendar-original .calendar-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding:12px 0;font-size:14px;font-weight:650;line-height:20px;color:#e1eaf5}
+.event-page #calendar-original .calendar-legend>span{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;gap:8px;min-width:0}
+.event-page #calendar-original .calendar-key{width:100%;height:10px;flex-shrink:0;border-radius:3px}
+@container event-panel (max-width:340px){
+ .event-page #calendar-original .calendar-legend{gap:8px;font-size:13px}
+}
+
+/* Align wide desktop frames before time selection; keep compact preferences in natural flow. */
+@media(min-width:1280px){
+ .event-page .process-booking-grid:not(:has([data-time-selector])){align-items:stretch}
+ .event-page .process-booking-grid:not(:has([data-time-selector]))>:is(#calendar-original,#preferences-original){display:flex;flex-direction:column}
+ .event-page .process-booking-grid:not(:has([data-time-selector])) :is([data-booking-calendar-panel],[data-event-preferences]){flex:1}
+ .event-page .process-booking-grid:not(:has([data-time-selector])) [data-booking-calendar-panel]{display:flex;flex-direction:column}
+ .event-page .process-booking-grid:not(:has([data-time-selector])) .calendar-body{display:flex;flex-direction:column;flex:1}
+ .event-page .process-booking-grid:not(:has([data-time-selector])) .calendar-body>*{flex-shrink:0}
+ .event-page .process-booking-grid:not(:has([data-time-selector])) .journey-book-slot{margin-top:auto;padding-top:16px}
+}

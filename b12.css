@@ -1,0 +1,33 @@
+@font-face{font-family:Sora;src:url('./media/sora.woff2') format('woff2');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans';src:url('./media/noto.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--ground:#080f21;--ink:#f7f8fc;--muted:#bac5d6;--yellow:#ffe000;--rule:#354258;--focus:#63e2ec;background:var(--ground);color:var(--ink);font-family:'Noto Sans',sans-serif;scrollbar-color:var(--muted) var(--ground)}
+html{scrollbar-gutter:stable}
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere}
+::selection{background:var(--yellow);color:var(--ground)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:4px}
+.faq{max-width:1200px;padding:64px 40px;margin-inline:auto}
+header{text-align:center;margin-bottom:56px}
+h1,h2{font-family:Sora,sans-serif;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.2;letter-spacing:.015em;text-transform:uppercase;margin:0 0 16px}
+header p{color:var(--muted);font-size:1.125rem;line-height:1.6;margin:0}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;align-items:start}
+.topic-column{display:flex;flex-direction:column;gap:48px;min-width:0}
+.topic{min-width:0}
+h2{display:flex;align-items:center;gap:12px;font-size:1.4rem;line-height:1.4;margin:0 0 20px}
+h2>svg{color:var(--ink);width:24px;height:24px;flex-shrink:0}
+.faq-item{border-top:1px solid var(--rule);padding:20px 0 24px;scroll-margin-top:112px}
+.faq-item:last-child{border-bottom:1px solid var(--rule)}
+.faq-question{font-family:'Noto Sans',sans-serif;font-size:1rem;font-weight:700;line-height:1.5;color:var(--ink);margin:0 0 10px;text-wrap:pretty}
+.answer{padding:0}
+.answer p{font-size:1rem;line-height:1.65;color:var(--muted);margin:0;max-width:70ch}
+.keyword{color:var(--ink);font-weight:700}
+.keyword.faq-accent{color:var(--yellow)}
+@media(max-width:760px){
+ .faq{padding:36px 20px}
+ header{text-align:left;margin-bottom:36px}
+ header p{font-size:1rem}
+ .topics{grid-template-columns:1fr;gap:36px}
+ .topic-column{gap:36px}
+ h2{font-size:1.25rem;margin-bottom:16px}
+}

@@ -1,0 +1,36 @@
+/* The study's base controls, scoped to the embedded calendar. */
+.mobile-morph{position:relative;line-height:1.45;--yellow:#ffe000}
+.mobile-morph :is(h2,p){margin:0}
+.mobile-morph button{border:1px solid var(--line);background:transparent;border-radius:10px;min-height:48px;padding:8px 12px;font-weight:650;touch-action:manipulation}
+.mobile-morph button:hover:not(:disabled):where(:not(.morph-week-open)){border-color:#25d9ff;background:#203248}
+.mobile-morph button:disabled{color:#8090a8;border-color:#303c50}
+.mobile-morph svg{width:20px;height:20px;stroke-width:1.8}
+.mobile-morph .demo-top{font-size:12px;color:var(--muted);line-height:1.4}
+.mobile-morph .group{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mobile-morph .group label{font-weight:650}
+.mobile-morph .stepper{display:flex;align-items:center;gap:4px}
+.mobile-morph .icon{display:inline-flex;justify-content:center;align-items:center;width:48px;padding:10px}
+.mobile-morph .stepper input{min-height:48px;text-align:center;background:transparent;color:inherit;border:1px solid #56667d;border-radius:10px;appearance:textfield;font-weight:750;font-variant-numeric:tabular-nums}
+.mobile-morph .stepper input::-webkit-inner-spin-button{appearance:none}
+.mobile-morph .group-error{font-size:13px;color:#ffb6a8;margin:0 0 12px}
+.mobile-morph .picker-head{align-items:center;min-height:48px}
+.mobile-morph .picker-head strong{font-family:Sora,sans-serif;letter-spacing:-.025em}
+.mobile-morph .weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-size:12px;color:var(--muted);text-align:center}
+.mobile-morph .day{position:relative;padding:3px;font-variant-numeric:tabular-nums}
+.mobile-morph .day[aria-pressed=true]{font-weight:850}
+.mobile-morph .day[aria-pressed=true]::after{content:'';position:absolute;bottom:5px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#080f21}
+.mobile-morph .times-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:24px}
+.mobile-morph .times-head h2{font-size:16px;line-height:1.2;letter-spacing:-.035em}
+.mobile-morph .times-head>span{font-size:12px;color:var(--muted)}
+.mobile-morph .slots{display:grid;gap:8px;align-content:start;min-height:160px}
+.mobile-morph .slot{position:relative;font-variant-numeric:tabular-nums}
+.mobile-morph .slot[aria-pressed=true]::after{content:'';position:absolute;bottom:4px;left:calc(50% - 3px);width:6px;height:3px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.mobile-morph .slots .empty{grid-column:1/-1;color:var(--muted);font-size:15px;padding:16px 0}
+.mobile-morph .selection{border-top:1px solid #354357}
+.mobile-morph .selection p{font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:10px}
+.mobile-morph .selection p strong{color:#f7f8fc}
+.mobile-morph .primary{width:100%;background:var(--yellow);color:#080f21;border-color:var(--yellow);min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800}
+.mobile-morph .primary:disabled{background:#1d2b41;border-color:#354357;color:#a4b2c6}
+.mobile-morph .primary:hover:not(:disabled){background:#ffed65;border-color:#ffed65}
+.mobile-morph .notice{margin-top:10px}
+.mobile-morph .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

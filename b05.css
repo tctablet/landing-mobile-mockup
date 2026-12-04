@@ -1,0 +1,78 @@
+@font-face{font-family:Sora;src:url('./media/sora.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap}
+@font-face{font-family:'Noto Sans';src:url('./media/noto.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:dark;
+  --ground:#080f21;
+  --card:#182638;
+  --ink:#f7f8fc;
+  --muted:#bac5d6;
+  --yellow:#ffe500;
+  --focus:#63e2ec;
+  --radius:16px;
+  --space:8px;
+  font-family:'Noto Sans',sans-serif;
+  color:var(--ink);
+  background:var(--ground);
+  scrollbar-color:var(--muted) var(--ground);
+}
+*{box-sizing:border-box}
+body{margin:0;overflow-wrap:anywhere}
+::selection{background:var(--yellow);color:var(--ground)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
+.benefits{max-width:1440px;margin-inline:auto;padding:64px 40px 40px}
+.intro{max-width:960px;margin:0 auto 40px;text-align:center}
+h1,h2{font-family:Sora,sans-serif;text-wrap:balance}
+h1{font-size:clamp(1.75rem,3.1vw,2.75rem);font-weight:800;line-height:1.16;letter-spacing:-.03em;margin:0 0 16px}
+.intro p{color:var(--yellow);font-size:1.0625rem;line-height:1.6;margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{min-width:0;overflow:hidden;border-radius:var(--radius);background:var(--card)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.card-copy{padding:24px}
+h2{font-size:1.125rem;font-weight:750;line-height:1.4;letter-spacing:-.02em;margin:0 0 12px}
+@media(min-width:581px){.card h2{min-block-size:2.8em}}
+.keyword{color:var(--yellow)}
+.card-copy strong{color:var(--ink);font-weight:700}
+.card-copy p{font-size:1rem;line-height:1.6;color:var(--muted);margin:0;text-wrap:pretty}
+.action{margin-top:32px;text-align:center}
+.action button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:56px;padding:16px 32px;border:0;border-radius:12px;background:var(--yellow);color:var(--ground);font:700 1rem 'Noto Sans',sans-serif;opacity:1;cursor:not-allowed}
+.action svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.action p{font-size:.8125rem;line-height:1.5;color:var(--muted);margin:12px 0 0}
+@media(max-width:1180px){
+  .benefits{padding:48px 32px 32px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{display:grid;grid-template-rows:auto 1fr}
+  .card img{aspect-ratio:1.5;object-position:center}
+}
+@media(max-width:580px){
+  .benefits{padding:32px 20px}
+  .intro{margin-bottom:28px;text-align:left}
+  .intro p{font-size:1rem}
+  .cards{grid-template-columns:1fr;gap:20px}
+  .card-copy{padding:20px}
+  h2{font-size:1.125rem;text-wrap:pretty}
+  .card img{aspect-ratio:4/3}
+  .action{margin-top:28px}
+  .action button{width:100%}
+}
+
+/* Panel 2: four images in one row, copy below. Philip 24.11.2026. */
+.benefits .cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.benefits .cards .card {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;align-items:start;background:none;border-radius:0;overflow:visible}
+.benefits .cards .card img {width:100%;height:clamp(100px,calc(28svh - 124px),190px);min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:14px}
+.benefits .cards .card-copy {padding:14px 0 0;align-self:start}
+.benefits .cards .card h2 {font-size:1.125rem;line-height:1.3;letter-spacing:-.025em;min-block-size:2.6em;margin-bottom:8px;display:block}
+.benefits .cards .card p {font-size:1rem;line-height:1.5}
+@media(max-width:1180px){
+ .benefits .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .benefits .cards .card img {height:auto;aspect-ratio:1.8}
+}
+@media(max-width:580px){
+ .benefits .cards {grid-template-columns:minmax(0,1fr)}
+ .benefits .cards .card h2 {min-block-size:0}
+}
+
+/* Motif framing: original images, geometric display only, 24.11.2026. */
+.benefits .cards .card img[src$="anlass-teambuilding.jpg"]{object-position:50% 38%}
+.benefits .cards .card img[src$="anlass-betriebsausflug-bogen.jpg"]{object-position:50% 20%}
+.benefits .cards .card img[src$="anlass-betriebsfeier.jpg"]{object-position:50% 8%}
+.benefits .cards .card img[src$="anlass-teamaktivitaet.jpg"]{object-position:50% 28%}

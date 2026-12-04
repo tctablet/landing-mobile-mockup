@@ -1,0 +1,7 @@
+:root{color-scheme:dark;background:#080f21;color:#f7f8fc;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+#preview{position:fixed;inset:0;overflow:hidden}
+#preview iframe{position:absolute;left:50%;top:50%;width:1920px;height:1080px;border:0;transform:translate(-50%,-50%) scale(var(--preview-scale,1));transform-origin:center;background:#080f21}
+:focus-visible{outline:3px solid #63e2ec;outline-offset:3px}
+noscript a{position:fixed;inset:40px auto auto 40px;color:#f7f8fc}

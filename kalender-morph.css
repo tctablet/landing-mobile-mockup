@@ -1,0 +1,126 @@
+/* One stationary surface; its selected week travels into the compact header. */
+.morph{--morph-time:320ms;--morph-ease:cubic-bezier(.22,1,.36,1);--row-height:3rem;--row-step:calc(var(--row-height) + 2px)}
+.morph-stage{position:relative;min-height:calc(6 * var(--row-height) + 102px)}
+.morph .picker-head{margin:0;height:48px}
+.morph .weekdays{height:28px;padding-block:5px}
+.morph-rows{display:grid;gap:2px}
+.morph-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;height:var(--row-height);transform:translateY(0);opacity:1;transition:transform var(--morph-time) var(--morph-ease),opacity 180ms ease}
+.morph-row .day{min-height:var(--row-height)}
+.morph .day.outside{background:transparent;color:#65748b;text-decoration:none}
+.morph .legend{transition:opacity 160ms ease}
+.morph #m-month-nav{transition:opacity 140ms ease}
+.morph.is-compact .morph-row:not(.chosen){opacity:0;transform:translateY(-10px)}
+.morph-stage[data-row="0"]{--week-shift:0px}
+.morph-stage[data-row="1"]{--week-shift:calc(-1 * var(--row-step))}
+.morph-stage[data-row="2"]{--week-shift:calc(-2 * var(--row-step))}
+.morph-stage[data-row="3"]{--week-shift:calc(-3 * var(--row-step))}
+.morph-stage[data-row="4"]{--week-shift:calc(-4 * var(--row-step))}
+.morph-stage[data-row="5"]{--week-shift:calc(-5 * var(--row-step))}
+.morph.is-compact .morph-row.chosen{transform:translateY(var(--week-shift));position:relative;z-index:1}
+.morph.is-compact .legend,.morph.is-compact #m-month-nav{opacity:0;pointer-events:none}
+.morph-week-open{position:absolute;z-index:3;left:0;top:48px;width:100%;height:calc(var(--row-height) + 64px);padding:0;border:0;border-radius:8px;background:transparent;opacity:0;pointer-events:none;transition:opacity 160ms ease}
+.morph-week-open span{position:absolute;bottom:0;right:0;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.75rem;font-weight:500}
+.morph-week-open svg{width:16px;height:16px}
+.morph.is-compact .morph-week-open{opacity:1;pointer-events:auto}
+.morph .morph-week-open:is(:hover,:active){background:transparent;border:0}
+.morph .morph-week-open:hover span{color:#f7f8fc}
+.morph-times{position:absolute;left:0;right:0;top:calc(var(--row-height) + 128px);opacity:0;transform:translateY(12px);visibility:hidden;transition:opacity 150ms ease,transform 260ms var(--morph-ease),visibility 0s 260ms}
+.morph.is-compact .morph-times{opacity:1;transform:translateY(0);visibility:visible;transition:opacity 220ms ease 80ms,transform 300ms var(--morph-ease),visibility 0s}
+.morph .times-head{margin-top:0}
+.morph #m-selection{margin-top:10px;padding-top:12px;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 0s 160ms}
+.morph.is-compact #m-selection{opacity:1;visibility:visible;transition:opacity 200ms ease 100ms,visibility 0s}
+.morph .selection p{min-height:38px}
+.morph.keyboard-change .morph-stage *,.morph.keyboard-change #m-selection{transition:none!important}
+@media(prefers-reduced-motion:reduce){.morph *{transition:none!important;animation:none!important}}
+/* Four alternatives retain exact mobile widths in the comparison. */
+.comparison.has-morph .versions{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center}
+@media(min-width:1700px){.comparison.has-morph{max-width:1680px}.comparison.has-morph .versions{grid-template-columns:repeat(4,390px)}}
+@media(max-width:850px){.comparison.has-morph .versions{grid-template-columns:minmax(0,390px)}}
+/* Larger text can extend the page while keeping both states equally tall. */
+.morph .group{flex-wrap:wrap}
+.morph .stepper input{width:3.4em}
+.morph .slots{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr))}
+.morph-stage{min-height:max(calc(6 * var(--row-height) + 102px),calc(var(--row-height) + 128px + 14rem))}
+/* Desktop calendar reference: yellow month arrows, three availability bands. */
+.morph{background:#111e33;border:2px solid #ffe000;border-radius:16px;padding:14px;--yellow:#ffe000}
+.morph .demo-top{margin-bottom:10px}
+.morph .facts{margin-bottom:12px}
+.morph .group{margin-bottom:8px}
+.morph .picker-head{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+.morph #m-month-name{grid-column:2;grid-row:1;text-align:center;font-size:18px;color:#f3f6fc;font-weight:750}
+.morph #m-month-nav{display:contents}
+.morph [data-m-action=prev]{grid-column:1;grid-row:1}
+.morph [data-m-action=next]{grid-column:3;grid-row:1}
+.morph #m-month-nav button{width:48px;height:48px;border:1px solid #ffe000;border-radius:10px;background:#ffe000;color:#172033;transition:opacity 140ms ease,background-color 180ms ease}
+.morph #m-month-nav button:disabled{opacity:.4}
+.morph #m-month-nav button:not(:disabled):hover{background:#ffed66;border-color:#ffed66;color:#172033}
+.morph.is-compact #m-month-nav button{opacity:0;pointer-events:none}
+.morph .day,.morph .slot{border-radius:6px;border:0;box-shadow:none}
+.morph .day[data-state=available],.morph .slot{background:#25d9ff;color:#092b35}
+.morph .day[data-state=limited]{background:#15566b;color:#e1faff}
+.morph .day[data-state=booked]{background:#2b3240;color:#bac5d6}
+.morph .day[data-state=past]{background:#111e33;color:#7d8da4;text-decoration:none}
+.morph .day[data-state=outside]{background:transparent;color:#65748b}
+.morph .day:not(:disabled):not([aria-pressed=true]):hover,.morph .slot:not([aria-pressed=true]):hover{background:#69e6ff;color:#092b35}
+.morph .day[data-state=limited]:not([aria-pressed=true]):hover{background:#1b6b83;color:#e1faff}
+.morph .day[aria-pressed=true],.morph .slot[aria-pressed=true]{background:#ffe000;color:#172033}
+.morph :is(.day,.slot)[aria-pressed=true]:hover{background:#ffeb50;color:#172033}
+.morph :is(.day,.slot):focus-visible{outline:2px solid white;outline-offset:3px}
+.morph #m-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding:0;color:#e1eaf5;font-size:12px;font-weight:650;line-height:20px}
+.morph #m-legend>span{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}
+.morph #m-legend i{display:block;width:100%;height:10px;border-radius:3px;background:#25d9ff}
+.morph #m-legend .limited i{background:#15566b}
+.morph #m-legend .off i{background:#2b3240}
+.morph .morph-week-open{border:1px solid #ffe000;border-radius:10px}
+.morph .morph-week-open span{left:0;right:0;bottom:5px;justify-content:center;color:#ffe000;font-size:12px;font-weight:700;line-height:20px}
+.morph .morph-week-open:is(:hover,:active){border:1px solid #ffe000;background:#ffe00008}
+.morph .morph-week-open:hover span{color:#fff4a3}
+.morph .morph-week-open:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:350px){.morph{padding-inline:10px}.morph #m-month-name{font-size:17px}.morph #m-legend{font-size:11px;gap:6px}}
+.single .demo.morph{padding-bottom:14px}
+/* The whole week is the edit control; the pencil is a visual cue, not a second target. */
+.morph .morph-week-open span{left:auto;right:12px;bottom:6px;line-height:1}
+.morph .morph-week-open svg{width:20px;height:20px}
+.morph .morph-week-open:is(:hover,:focus-visible){background:#ffe0000a;border-color:#fff18c}
+.morph .morph-week-open:active{background:#ffe00014}
+/* The editable week uses the existing dark surface, without another yellow frame. */
+.morph-stage{isolation:isolate}
+.morph-stage::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:48px;height:calc(var(--row-height) + 64px);border-radius:6px;background:#162337;opacity:0;transition:opacity 180ms ease}
+.morph.is-compact .morph-stage::before{opacity:1}
+.morph .morph-week-open,.morph .morph-week-open:is(:hover,:active,:focus-visible){border:0;background:transparent;border-radius:6px}
+.morph .morph-week-open:is(:hover,:focus-visible){background:#ffffff08}
+.morph .morph-week-open:active{background:#ffffff10}
+.morph.is-compact .morph-row.chosen .day[data-state=past]{background:transparent}
+/* Keep unavailable starts in place, using the desktop booked colour. */
+.morph .slot:disabled,.morph .slot:disabled:hover{background:#2b3240;color:#bac5d6;border:0;text-decoration:none;cursor:not-allowed}
+.morph-stage{min-height:max(calc(6 * var(--row-height) + 102px),calc(var(--row-height) + 128px + 14rem),calc(var(--row-height) + 128px + var(--morph-times-height,0px) + 12px))}
+/* Original limited state: dark cyan and the existing "Letzte Plätze" label. */
+.morph .day.unavailable{text-decoration:none}
+.morph .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 6px}
+.morph .m-last-places{font-size:11px;line-height:14px;font-weight:650;color:inherit}
+.morph .slot[data-time-state=limited]:not([aria-pressed=true]){background:#15566b;color:#e1faff}
+.morph .slot[data-time-state=limited]:not([aria-pressed=true]):hover{background:#1b6b83;color:#e1faff}
+/* Small interactions share the same short, interruptible motion language. */
+.morph button,.morph #m-month-nav button,.morph input{transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease,opacity 160ms ease,box-shadow 180ms ease,transform 120ms ease,outline-color 150ms ease}
+.morph button:not(:disabled):not(.morph-week-open):active{transform:scale(.975)}
+.morph .morph-week-open{transition:opacity 160ms ease,background-color 180ms ease,outline-color 150ms ease}
+.morph .morph-week-open svg{transition:color 180ms ease,transform 180ms var(--morph-ease)}
+.morph .morph-week-open:is(:hover,:focus-visible) svg{transform:translateY(-1px)}
+.morph .slot[data-time-state=limited][aria-pressed=true]::after{left:auto;right:6px;bottom:auto;top:6px}
+.morph .m-soft-change{animation:m-content-change 180ms cubic-bezier(.16,1,.3,1)}
+@keyframes m-content-change{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.morph *,.morph *::before,.morph *::after{animation:none!important;transition:none!important}.morph button:active,.morph .morph-week-open svg{transform:none!important}}
+/* Equal calendar gutters in both states; inactive cells retain their visible footprint. */
+.morph .weekdays,.morph .morph-row{padding-inline:8px}
+.morph.is-compact .morph-row.chosen .day:is([data-state=past],[data-state=outside]){background:#2b3240;color:#bac5d6}
+/* Open framing: the week belongs to the calendar surface rather than a nested card. */
+.morph-stage::before{box-sizing:border-box;background:transparent;border-radius:0;border-block:1px solid #56667d;transition:opacity 180ms ease,border-color 180ms ease}
+.morph .morph-week-open,.morph .morph-week-open:is(:hover,:active,:focus-visible){border-radius:0}
+.morph .morph-week-open:is(:hover,:focus-visible){background:#ffffff04}
+.morph .morph-week-open:active{background:#ffffff08}
+.morph-stage:has(.morph-week-open:is(:hover,:focus-visible))::before{border-color:#bac5d6}
+/* Recessed week surface: soft depth in the calendar palette, no outline or rules. */
+.morph-stage::before{border:0;border-radius:12px;background:#0d192c;box-shadow:inset 0 3px 12px #030a1559,inset 0 -2px 8px #293d5926;transition:opacity 180ms ease,background-color 180ms ease,box-shadow 180ms ease}
+.morph .morph-week-open,.morph .morph-week-open:is(:hover,:active,:focus-visible){border:0;border-radius:12px;background:transparent}
+.morph-stage:has(.morph-week-open:is(:hover,:focus-visible))::before{background:#122139;box-shadow:inset 0 2px 8px #030a1545,inset 0 -2px 8px #293d5926}
+.morph-stage:has(.morph-week-open:active)::before{background:#0b1729;box-shadow:inset 0 4px 14px #030a1566}

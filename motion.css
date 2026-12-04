@@ -1,0 +1,233 @@
+/* Shared motion for this assembled preview only. No changes to native swipe physics. */
+body[data-mobile-assembled] {
+  --motion-ease: cubic-bezier(.22,.75,.22,1);
+  --motion-short: 160ms;
+  --motion-open: 300ms;
+  --motion-large: 320ms;
+  --mobile-ease: var(--motion-ease);
+  --mobile-motion: var(--motion-open);
+}
+body[data-mobile-assembled] :is(.button,.header-cta,.menu nav a,.fc-controls>button,.video-toggle) {
+  transition: background-color var(--motion-short) var(--motion-ease), color var(--motion-short) var(--motion-ease), border-color var(--motion-short) var(--motion-ease), opacity var(--motion-short) var(--motion-ease), box-shadow var(--motion-short) var(--motion-ease);
+}
+body[data-mobile-assembled] .fc-segments button>span,
+body[data-mobile-assembled] .mobile-header::after {
+  transition-timing-function: var(--motion-ease);
+}
+body[data-mobile-assembled] summary::after {
+  transition: transform var(--motion-open) var(--motion-ease), top var(--motion-open) var(--motion-ease);
+}
+body[data-mobile-assembled] .menu summary path {
+  transition: transform var(--motion-open) var(--motion-ease), opacity var(--motion-short) var(--motion-ease);
+}
+@supports selector(details::details-content) {
+  body[data-mobile-assembled] .menu::details-content {
+    transition: opacity var(--motion-short) var(--motion-ease), content-visibility var(--motion-open) allow-discrete;
+  }
+}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+  body[data-mobile-assembled] main details::details-content {
+    transition: block-size var(--motion-open) var(--motion-ease), opacity var(--motion-short) var(--motion-ease), content-visibility var(--motion-open) allow-discrete;
+  }
+}
+/* Existing calendar visibility delays and keyboard instant path are retained. */
+body[data-mobile-assembled] .morph { --morph-time: var(--motion-large); --morph-ease: var(--motion-ease); }
+body[data-mobile-assembled] .morph :is(.morph-row,.legend,#m-month-nav,.morph-times,#m-selection,button,input),
+body[data-mobile-assembled] .morph .morph-stage::before,
+body[data-mobile-assembled] .morph .morph-week-open svg { transition-timing-function: var(--motion-ease); }
+body[data-mobile-assembled] .morph .m-soft-change { animation-timing-function: var(--motion-ease); }
+/* Calendar fades paced to the week swipe (03.12.2026; fades 1.5x slower on request): outgoing parts leave first,
+   incoming parts follow, so month rows and start times never overlap at full strength.
+   The transition of the destination state applies; keyboard and reduced-motion paths stay instant. */
+body[data-mobile-assembled] .morph .morph-row {
+  transition: transform var(--morph-time) var(--morph-ease), opacity 360ms var(--motion-ease) 135ms;
+}
+body[data-mobile-assembled] .morph.is-compact .morph-row:not(.chosen) {
+  transition: transform var(--morph-time) var(--morph-ease), opacity 300ms var(--motion-ease);
+}
+body[data-mobile-assembled] .morph #m-legend { transition: opacity 360ms var(--motion-ease) 165ms; }
+body[data-mobile-assembled] .morph.is-compact #m-legend { transition: opacity 270ms var(--motion-ease); }
+body[data-mobile-assembled] .morph #m-month-nav button {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, outline-color 150ms ease, opacity 540ms var(--motion-ease) 165ms; /* arrows +50% (03.12.) */
+}
+body[data-mobile-assembled] .morph.is-compact #m-month-nav button {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, outline-color 150ms ease, opacity 405ms var(--motion-ease); /* arrows +50% (03.12.) */
+}
+body[data-mobile-assembled] .morph .morph-stage::before { transition: opacity 240ms var(--motion-ease), background-color 180ms ease, box-shadow 180ms ease; }
+body[data-mobile-assembled] .morph.is-compact .morph-stage::before { transition: opacity 540ms var(--motion-ease) 90ms, /* week field +50% (03.12.) */ background-color 180ms ease, box-shadow 180ms ease; }
+body[data-mobile-assembled] .morph .morph-week-open { transition: opacity 210ms var(--motion-ease), background-color 180ms ease, outline-color 150ms ease; }
+body[data-mobile-assembled] .morph.is-compact .morph-week-open { transition: opacity 360ms var(--motion-ease) 180ms, background-color 180ms ease, outline-color 150ms ease; }
+body[data-mobile-assembled] .morph .morph-times {
+  transition: opacity 210ms var(--motion-ease), transform 300ms var(--motion-ease), visibility 0s 300ms;
+}
+body[data-mobile-assembled] .morph.is-compact .morph-times {
+  transition: opacity 390ms var(--motion-ease) 180ms, transform var(--morph-time) var(--morph-ease) 40ms, visibility 0s;
+}
+/* The hidden footer took ~60px under the legend in the month view; it now collapses there.
+   calendar-center.js measures the open height into --m-selection-h. */
+body[data-mobile-assembled] .mobile-morph #m-selection {
+  --m-sel-gap: 4px; --m-sel-pad: 6px; --m-sel-line: 1px;
+  display: flow-root; overflow: hidden; height: 0; margin-top: 0; padding-top: 0; border-top-width: 0;
+  transition: opacity 210ms var(--motion-ease), visibility 0s 210ms,
+    height var(--morph-time) var(--morph-ease) 120ms, margin-top var(--morph-time) var(--morph-ease) 120ms, padding-top var(--morph-time) var(--morph-ease) 120ms, border-top-width 0s 440ms;
+}
+body[data-mobile-assembled] .mobile-morph.is-compact #m-selection {
+  overflow: visible; height: var(--m-selection-h, auto); margin-top: var(--m-sel-gap); padding-top: var(--m-sel-pad); border-top-width: var(--m-sel-line);
+  transition: opacity 390ms var(--motion-ease) 240ms, visibility 0s,
+    height var(--morph-time) var(--morph-ease), margin-top var(--morph-time) var(--morph-ease), padding-top var(--morph-time) var(--morph-ease), border-top-width 0s;
+}
+/* Elements the script toggles via [hidden] or :empty fade instead of popping (needs @starting-style; older engines stay instant). */
+body[data-mobile-assembled] .mobile-morph :is(.m-reset,.group-error) {
+  transition: opacity 330ms var(--motion-ease), transform 330ms var(--motion-ease), background-color 180ms ease, color 180ms ease, border-color 180ms ease, display 330ms allow-discrete;
+}
+body[data-mobile-assembled] .mobile-morph .m-reset[hidden] { display: none; opacity: 0; transform: scale(.88); }
+body[data-mobile-assembled] .mobile-morph .group-error[hidden] { display: none; opacity: 0; transform: translateY(-4px); }
+/* The confirmation notice only fades in; once emptied it has no content left to fade. */
+body[data-mobile-assembled] .mobile-morph .selection .notice { transition: opacity 330ms var(--motion-ease); }
+@starting-style {
+  body[data-mobile-assembled] .mobile-morph .m-reset:not([hidden]) { opacity: 0; transform: scale(.88); }
+  body[data-mobile-assembled] .mobile-morph .group-error:not([hidden]) { opacity: 0; transform: translateY(-4px); }
+  body[data-mobile-assembled] .mobile-morph .selection .notice:not(:empty) { opacity: 0; }
+}
+body[data-mobile-assembled] .mobile-morph .m-reset:not(:disabled):active { transform: scale(.975); }
+/* Keep photo fade at 180ms + up to 40ms delay: JS removes old images at 240ms. */
+body[data-mobile-assembled] #preferences-original .i { --preference-ease: var(--motion-ease); }
+/* Two opacity layers allow the existing image shade to blend without changing its endpoints. */
+body[data-mobile-assembled] #spielwelten .world::before {
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,#020408 0%,#020408cc 24%,transparent 70%);
+  opacity:0;transition:opacity var(--motion-large) var(--motion-ease);
+}
+body[data-mobile-assembled] #spielwelten .world::after {
+  background:#080f2180;opacity:1;transition:opacity var(--motion-large) var(--motion-ease);
+}
+body[data-mobile-assembled] #spielwelten .world.is-open::before { opacity:1; }
+body[data-mobile-assembled] #spielwelten .world.is-open::after { opacity:0; }
+body[data-mobile-assembled] #spielwelten .symbol {
+  transition:background-color var(--motion-short) var(--motion-ease),border-color var(--motion-short) var(--motion-ease),color var(--motion-short) var(--motion-ease);
+}
+body[data-mobile-assembled] #spielwelten .world-moving.is-open .world-detail {
+  animation:world-content-in var(--motion-large) var(--motion-ease);
+}
+body[data-mobile-assembled] #spielwelten .world-moving:not(.is-open) .closed-title {
+  animation:world-title-in var(--motion-open) var(--motion-ease);
+}
+@keyframes world-content-in { from {opacity:0;transform:translateY(6px)} to {opacity:1;transform:translateY(0)} }
+@keyframes world-title-in { from {opacity:0} to {opacity:1} }
+@media (prefers-reduced-motion:reduce) {
+  body[data-mobile-assembled] *,body[data-mobile-assembled] *::before,body[data-mobile-assembled] *::after,
+  body[data-mobile-assembled] details::details-content { transition:none!important;animation:none!important;scroll-behavior:auto!important; }
+}
+/* 03.12.2026: no divider lines between page areas on mobile (user request). */
+body[data-mobile-assembled] :is(#spielwelten, #planung, #kontakt, main > .section) { border-top: 0; border-bottom: 0; }
+/* 03.12.2026: single calendar elements fade in from transparent, gently staggered.
+   Days and start times are re-rendered by the script, so @starting-style catches every new cell
+   (month change, reset, date choice, group size). Keyboard and reduced-motion paths stay instant. */
+body[data-mobile-assembled] .morph .morph-row .day {
+  opacity: 1;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, outline-color 150ms ease,
+    opacity 330ms var(--motion-ease); /* all days together, no row cascade (user request) */
+}
+body[data-mobile-assembled] .morph .slots .slot {
+  opacity: 1;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, outline-color 150ms ease,
+    opacity 330ms var(--motion-ease) 180ms; /* all start times together (user request) */
+}
+body[data-mobile-assembled] .morph .slots .empty { transition: opacity 330ms var(--motion-ease) 180ms; }
+@starting-style {
+  body[data-mobile-assembled] .morph .morph-row .day,
+  body[data-mobile-assembled] .morph:not(.cells-quiet) .slots :is(.slot,.empty) { opacity: 0; }
+}
+/* 03.12.2026: selection is shown by yellow alone (no dot/check), in the same yellow as the page buttons.
+   Pressed tiles keep that yellow under sticky touch hover. */
+body[data-mobile-assembled] .morph { --yellow: #ffe600; border-color: #ffe600; }
+body[data-mobile-assembled] .mobile-morph :is(.day,.slot)[aria-pressed=true]::after { content: none; }
+body[data-mobile-assembled] .morph :is(.day,.slot)[aria-pressed=true],
+body[data-mobile-assembled] .morph :is(.day,.slot)[aria-pressed=true]:hover { background: #ffe600; color: #172033; }
+body[data-mobile-assembled] .morph #m-month-nav button { background: #ffe600; border-color: #ffe600; }
+/* 03.12.2026: no gap between start times and "Termin übernehmen" – the stage takes the height of
+   the current view (measured in calendar-center.js) instead of always the taller month grid. */
+body[data-mobile-assembled] .morph .morph-stage {
+  min-height: 0; height: var(--stage-month, auto);
+  transition: height var(--morph-time) var(--morph-ease) 120ms;
+}
+body[data-mobile-assembled] .morph.is-compact .morph-stage {
+  height: var(--stage-week, auto);
+  transition: height var(--morph-time) var(--morph-ease);
+}
+body[data-mobile-assembled] .morph.is-compact :is(#m-legend, .morph-row:not(.chosen)) { pointer-events: none; }
+/* 03.12.2026: details open/close is animated by details-motion.js (works in Safari too);
+   the CSS-only ::details-content animation is switched off for those elements to avoid a double run. */
+html.details-motion body[data-mobile-assembled] main details:not(.menu)::details-content { transition: none !important; }
+html.details-motion body[data-mobile-assembled] main details:not(.menu)[open]::details-content { opacity: 1; }
+/* 03.12.2026: "30+ Spielen." stays together on its own line on mobile. */
+body[data-mobile-assembled] #worlds-title span { white-space: nowrap; }
+/* 03.12.2026: guest voices as compact speech bubbles (variant K3): avatar, stars and name in one
+   header row, quote below; second voice in the game-worlds list sits on the right. */
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) {
+  display: grid; grid-template-columns: 24px auto 1fr; column-gap: 8px; row-gap: 4px; align-items: center;
+  max-width: 300px; padding: 10px 14px; border-radius: 18px 18px 18px 4px;
+}
+body[data-mobile-assembled] #spielwelten .comment-bubble:nth-child(2) { margin-left: auto; border-radius: 18px 18px 4px 18px; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) .comment-body { display: contents; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) .avatar { width: 24px; height: 24px; grid-row: 1; grid-column: 1; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) .rating { grid-row: 1; grid-column: 2; margin: 0; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) figcaption { grid-row: 1; grid-column: 3; justify-self: end; text-align: right; margin: 0; font-size: .75rem; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) blockquote { grid-row: 2; grid-column: 1 / -1; margin: 0; line-height: 1.35; }
+/* 03.12.2026: Spielwünsche in the page's own style (variant V1 "Kalender"): filled dark buttons like the
+   calendar tiles, selection yellow, white Sora headings, game names on the photo with a dark gradient
+   (as in the game worlds) instead of caption bars. Layout and sizes unchanged. */
+body[data-mobile-assembled] #preferences-original :is(.C, legend) { color: #f7f8fc; font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+body[data-mobile-assembled] #preferences-original legend .L { font-family: 'Noto Sans', sans-serif; font-weight: 500; color: #bac5d6; font-size: 12px; }
+body[data-mobile-assembled] #preferences-original :is(.t button, .d .e, .k .e) { border: 0; background: #162337; border-radius: 10px; color: #f7f8fc; }
+body[data-mobile-assembled] #preferences-original :is(.t button[aria-pressed=true], .d input:checked + .e, .k input:checked + .e) { background: #ffe600; color: #172033; }
+body[data-mobile-assembled] #preferences-original .d input:checked + .e .z,
+body[data-mobile-assembled] #preferences-original .k input:checked ~ .s { color: #172033; }
+body[data-mobile-assembled] #preferences-original figure.n { position: relative; border-radius: 10px; overflow: hidden; height: 122px; background: #111e33; }
+body[data-mobile-assembled] #preferences-original figure.n .m { grid-row: 1 / span 2; grid-column: 1; height: 122px; }
+body[data-mobile-assembled] #preferences-original figure.n .m img { width: 100%; height: 100%; object-fit: cover; }
+body[data-mobile-assembled] #preferences-original figure.n figcaption { grid-row: 2; grid-column: 1; align-self: end; z-index: 1; min-height: 0; padding: 22px 8px 8px;
+  background: linear-gradient(0deg, #020408f0 0%, #020408a0 55%, #02040800 100%);
+  font-family: Sora, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: -.01em; color: #fff; }
+body[data-mobile-assembled] #preferences-original .y .e { border-radius: 10px; border: 1px solid #354357; overflow: hidden; }
+body[data-mobile-assembled] #preferences-original .y input:checked + .e { border: 2px solid #ffe600; }
+/* 03.12.2026: switching worlds – the opening card's title and games stay hidden while the card grows
+   and fade in once it has nearly reached full height, so they are never cut at the moving bottom edge. */
+body[data-mobile-assembled] #spielwelten .world-moving.is-open .world-detail {
+  animation: world-content-in var(--motion-large) var(--motion-ease) 240ms both;
+}
+/* 03.12.2026: guest voice bubbles 10 % larger. */
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) { max-width: 330px; padding: 11px 15px; column-gap: 9px; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) .avatar { width: 26px; height: 26px; }
+body[data-mobile-assembled] :is(.fc-review, #spielwelten .comment-bubble) { grid-template-columns: 26px auto 1fr; }
+/* 03.12.2026: price scale – "ab 39 €" visible while closed; +/− marker keeps its position (a generic
+   details[open] rule moved it 11px down). */
+body[data-mobile-assembled] .hb-rates > summary::after,
+body[data-mobile-assembled] .hb-rates[open] > summary::after { top: 16px; transition: none; text-align: center; }
+body[data-mobile-assembled] .hb-rates > summary .hb-from {
+  position: absolute; right: 30px; top: 16px; line-height: 20px; font-size: .9375rem; font-weight: 800; color: var(--ink); white-space: nowrap;
+  transition: opacity 220ms var(--motion-ease);
+}
+body[data-mobile-assembled] .hb-rates[open] > summary .hb-from { opacity: 0; }
+/* 03.12.2026: Spielwünsche category switch – all three photos and their names cross-fade together:
+   no per-photo delay, old and new name share one spot instead of stacking (text no longer jumps). */
+body[data-mobile-assembled] #preferences-original :is(.E, .F, .p) {
+  animation-delay: 0ms !important; animation-duration: 220ms !important; animation-timing-function: var(--motion-ease) !important;
+}
+body[data-mobile-assembled] #preferences-original figure.n figcaption { display: grid; }
+body[data-mobile-assembled] #preferences-original figure.n figcaption > span { grid-area: 1 / 1; }
+body[data-mobile-assembled] #preferences-original figure.n figcaption > .p { position: relative; inset: auto; }
+/* 03.12.2026: animated photos (game worlds, Spielwünsche) – no light seam at the bottom edge while sizes
+   or opacity animate: rounded clipping via clip-path (holds in Safari for composited layers), photos bleed
+   1px past the edge, and the card ground behind them is the darkest page tone instead of the lighter surface. */
+body[data-mobile-assembled] #spielwelten .world { clip-path: inset(0 round 14px); background: #020408; }
+body[data-mobile-assembled] #spielwelten .world > img { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); }
+body[data-mobile-assembled] #preferences-original figure.n { clip-path: inset(0 round 10px); background: #020408; }
+body[data-mobile-assembled] #preferences-original figure.n .m { background: #020408; }
+body[data-mobile-assembled] #preferences-original figure.n .m img { display: block; height: calc(100% + 1px); }
+/* 03.12.2026 (iPhone recording): a light line showed at the bottom edge of the opening card – the photo
+   reached past the edge while the dark overlays stopped exactly at it. Overlays now reach past it too;
+   clip-path cuts everything at the card edge. */
+body[data-mobile-assembled] #spielwelten .world::before,
+body[data-mobile-assembled] #spielwelten .world::after { inset: -2px; }
+body[data-mobile-assembled] #preferences-original figure.n figcaption { margin-bottom: -2px; padding-bottom: 10px; }

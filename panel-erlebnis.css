@@ -1,0 +1,54 @@
+/* Flight Club's horizontal photo + supporting copy, in Team Clash's own visual language. */
+body[data-hero-design="activate-direkt"] #erlebnis.p2-flight{--fc-gutter:20px;padding:36px 0 28px;border:0;max-width:520px;margin:auto}
+.fc-intro{padding:0 var(--fc-gutter)}
+#erlebnis.p2-flight h2{margin:0 0 18px;font-size:2rem;line-height:1.12;letter-spacing:-.045em;color:var(--ink)}
+#erlebnis.p2-flight em{color:var(--yellow)}
+.fc-intro>p{font-size:.9375rem;line-height:1.55;color:var(--muted);margin:0 0 20px}
+.p2-flight strong,.p2-flight b{color:var(--ink);font-weight:750}
+.fc-facts{display:flex;flex-wrap:wrap;gap:16px 30px;margin-bottom:26px}
+.fc-facts>span{display:flex;align-items:center;gap:9px}
+.fc-facts b{font:750 1rem/1.4 Sora,sans-serif}
+.fc-facts small{display:block;font-size:.75rem;line-height:1.5;color:var(--muted)}
+.fc-icon{display:inline-flex;flex-shrink:0}
+.fc-icon svg{width:30px;height:30px;stroke:none;fill:none}
+.fc-track{position:relative;display:flex;gap:14px;align-items:stretch;padding:0 var(--fc-gutter);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--fc-gutter);scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.fc-track::-webkit-scrollbar{display:none}
+.fc-track::after{content:'';flex:0 0 18px}
+.fc-card{position:relative;isolation:isolate;flex:0 0 calc(100% - 32px);min-width:0;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:normal;background:var(--ground)}
+.fc-card .fc-photo{position:absolute;inset:0 0 auto;z-index:-2;width:100%;height:420px;max-height:100%;object-fit:cover;object-position:center 42%}
+.fc-card-1 .fc-photo{object-position:55% 35%}
+.fc-card-2 .fc-photo{object-position:50% 30%}
+.fc-card-3 .fc-photo{object-position:58% 34%}
+.fc-card-4 .fc-photo{object-position:53% 40%}
+.fc-card::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 170px,#080f2166 250px,#080f21e8 345px,var(--ground) 440px)}
+.fc-card-copy{padding:300px 20px 12px}
+.p2-flight .fc-card h3{font:800 1.5rem/1.17 Sora,sans-serif;letter-spacing:-.035em;color:var(--ink);text-align:left;text-wrap:pretty;margin:0 0 12px}
+.fc-card-copy p{font-size:.9375rem;line-height:1.55;color:#d0d8e5;margin:0;text-wrap:pretty}
+.p2-flight mark{color:var(--yellow);background:none;font-weight:750}
+.fc-controls{display:flex;align-items:center;gap:18px;margin:8px var(--fc-gutter) 24px}
+.fc-controls>button{display:grid;place-items:center;min-height:44px;min-width:44px;padding:10px;background:transparent;border:1px solid #8c9bb1;border-radius:50%;color:var(--ink)}
+.fc-controls>button:first-child svg{transform:rotate(180deg)}
+.fc-controls>button:disabled{opacity:.3;cursor:default}
+.fc-controls>button:hover:enabled{background:#162337}
+.fc-segments{display:flex;flex:1;gap:5px;min-width:0}
+.fc-segments button{border:0;background:transparent;padding:10px 0;min-height:44px;min-width:0;flex:1}
+.fc-segments button>span{display:block;height:3px;background:#334155;transition:background .15s}
+.fc-segments button[aria-pressed=true]>span{background:var(--ink)}
+.fc-support{padding:0 var(--fc-gutter)}
+.fc-strengths{display:flex;align-items:flex-start;gap:11px;font-size:.875rem;line-height:1.55;color:var(--muted);margin:0 0 24px}
+.fc-strengths .fc-icon{margin-top:2px}
+.fc-review{display:flex;align-items:center;gap:12px;background:#fff;color:#142033;border-radius:12px;padding:16px;margin:0}
+.fc-review>.avatar{width:38px;height:38px;flex-shrink:0;border-radius:50%;object-fit:cover}
+.fc-review .comment-body{min-width:0}
+.fc-review .rating{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.fc-review .google-mark{width:16px;height:16px;stroke:none}
+.fc-review .rating>svg:last-child{width:78px;height:14px;stroke:none}
+.fc-review blockquote{font-size:.875rem;font-weight:750;line-height:1.45;margin:0 0 6px;color:#142033}
+.fc-review figcaption{font-size:.6875rem;color:#4b5563}
+.fc-finale{font-size:.75rem;color:var(--muted);margin:16px 0 0;line-height:1.5}
+body[data-hero-design="activate-direkt"] .p2-customer-logos{padding:14px 20px;background:var(--ground)}
+.p2-customer-logos .customer-slider{margin:0 -20px}
+body[data-panel-only]{padding-bottom:0}
+body[data-panel-only] main{max-width:none}
+@media(max-width:359px){body[data-hero-design="activate-direkt"] #erlebnis.p2-flight{--fc-gutter:16px}.fc-card-copy{padding-inline:16px}.fc-facts{gap:16px 22px}.fc-controls{gap:12px}}
+@media(prefers-reduced-motion:reduce){.fc-track{scroll-behavior:auto}.fc-segments button>span{transition:none}}

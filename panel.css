@@ -1,0 +1,26 @@
+/* Hollywood Bowl's compact package cards, with TC's own content and hierarchy. */
+#preise.hb-info{padding:36px 20px 40px;border:0;max-width:520px;margin:auto;color:var(--ink)}
+#preise.hb-info>h2{font-size:2rem;line-height:1.12;letter-spacing:-.045em;margin:0 0 26px;text-wrap:initial}
+.hb-info strong{color:var(--ink);font-weight:750}.hb-info mark{background:none;color:var(--yellow);font-weight:750}
+.hb-card{background:var(--surface);border-radius:18px;overflow:hidden}
+.hb-cover{height:156px;overflow:hidden}.hb-cover img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.hb-price-wrap{display:flex;justify-content:flex-end;position:relative;margin:-24px 16px 0;min-width:0}
+.hb-price{display:flex;flex-direction:column;gap:1px;max-width:100%;padding:10px 16px;border-radius:12px;font-size:.75rem;line-height:1.4}
+.hb-price>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px}.hb-price b{font:800 1.75rem/1.15 Sora,sans-serif;letter-spacing:-.05em}.hb-price small{font-size:.75rem;font-weight:650}
+.hb-price-event{background:var(--yellow);color:var(--ground)}.hb-price-drinks{background:#f7f8fc;color:var(--ground)}
+.hb-card-body{padding:20px}.hb-info h3{font-size:1.5rem;line-height:1.18;text-align:left;margin:0 0 22px;letter-spacing:-.035em}
+.hb-info .hb-label{font-size:.6875rem;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 12px}
+.hb-checks{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:.875rem;line-height:1.5;color:#d5dce7}
+.hb-checks li{position:relative;padding-left:28px;min-width:0}.hb-checks li::before{content:'';position:absolute;left:0;top:2px;width:17px;height:17px;border:1px solid var(--ink);border-radius:50%}.hb-checks li::after{content:'';position:absolute;left:6.5px;top:6.5px;width:4px;height:6px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.hb-rates{border:0;border-top:1px solid #425064;margin:22px 0 0;padding:0}
+.hb-rates>summary{position:relative;display:block;list-style:none;padding:16px 26px 12px 0;font-size:.875rem;line-height:1.4;font-weight:750;color:var(--ink);min-height:44px}
+.hb-rates>summary::-webkit-details-marker{display:none}.hb-rates>summary::after{content:'+';position:absolute;right:0;top:16px;width:20px;height:20px;font-size:20px;line-height:20px;transform:none;background:none;border:0;color:var(--ink)}.hb-rates[open]>summary::after{content:'−';transform:none}
+.hb-rates>summary>span{display:block;font-size:.75rem;font-weight:400;color:var(--muted);margin-top:3px}
+.hb-rate-content{padding:4px 0 10px}.hb-rates table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}.hb-rates caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hb-rates th,.hb-rates td{padding:9px 8px;border:0;text-align:left;font-weight:500}.hb-rates td,.hb-rates thead th:last-child{text-align:right}.hb-rates thead{font-size:.75rem;color:var(--muted)}.hb-rates td{font-weight:800}.hb-rates .hb-rate-main{background:var(--yellow);color:var(--ground)}.hb-rates .hb-rate-main th,.hb-rates .hb-rate-main td{font-weight:800}
+.hb-small-group{display:flex;justify-content:space-between;gap:12px;padding:14px 8px 0;font-size:.8125rem;margin:0}.hb-small-group strong{text-align:right}.hb-small-group small{display:block;font-weight:400;font-size:.75rem}
+.hb-info .hb-tax{font-size:.6875rem;color:var(--muted);margin:0 0 20px}.hb-book{border-radius:9px;min-height:48px;font-size:.875rem;box-shadow:none}.hb-book>span{margin-left:auto;font-size:1.15rem}.hb-book:hover{box-shadow:none}
+.hb-organisation{padding:30px 4px 32px}.hb-organisation>h3{font-size:1.25rem;margin-bottom:24px}.hb-org-list{list-style:none;display:grid;gap:24px;padding:0;margin:0}.hb-org-list>li{display:flex;gap:12px;align-items:flex-start}.hb-org-list svg{width:22px;height:22px;margin-top:1px;stroke:var(--ink);stroke-width:1.7}.hb-org-list>li>div{min-width:0}.hb-org-list h4{font:750 .9375rem/1.4 Sora,sans-serif;letter-spacing:-.025em;margin:0 0 7px}.hb-org-list p{font-size:.8125rem;line-height:1.6;color:var(--muted);margin:0}
+.hb-drinks .hb-cover{height:158px}.hb-drinks .hb-cover img{object-position:50% 54%}.hb-drinks h3{font-size:1.375rem}.hb-info .hb-partner{color:var(--muted);font-size:.6875rem;margin:22px 0 0}
+body[data-info-only]{padding-bottom:0}body[data-info-only] main{width:min(100%,520px)}
+@media(max-width:359px){#preise.hb-info{padding-inline:16px}.hb-card-body{padding:18px 16px}.hb-price-wrap{margin-inline:12px}.hb-price{padding:10px 12px}.hb-info h3{font-size:1.375rem}}

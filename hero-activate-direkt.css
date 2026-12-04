@@ -1,0 +1,67 @@
+/* Direct composition from the Activate screenshot, without a mobile design skill. */
+body[data-hero-design="activate-direkt"] #start {
+  display:flex; justify-content:center; align-items:stretch;
+  min-height:calc(100svh - var(--header-height,74px)); padding:60px 0;
+}
+body[data-hero-design="activate-direkt"] #start .hero-media::after {
+  background:linear-gradient(180deg,#080f2100 0%,#080f211a 22%,#080f212e 72%,#080f21b3 100%);
+}
+body[data-hero-design="activate-direkt"] #start .hero-copy {
+  position:relative; isolation:isolate; width:100%; min-width:0; margin:0;
+  padding:0 22px; text-align:center;
+}
+body[data-hero-design="activate-direkt"] #start .hero-copy::before {
+  content:''; position:absolute; inset:-48px 0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg,#080f2100,#080f21ad 42px,#080f21ad calc(100% - 42px),#080f2100);
+}
+body[data-hero-design="activate-direkt"] #hero-title {
+  margin:0; text-transform:none; hyphens:none; overflow-wrap:anywhere;
+  font-size:2.375rem; line-height:1.06; letter-spacing:-.055em;
+}
+body[data-hero-design="activate-direkt"] #hero-title .hero-intro {
+  display:block; margin-bottom:10px; color:var(--ink);
+  font-size:1.625rem; font-weight:600; line-height:1.2; letter-spacing:-.025em;
+}
+body[data-hero-design="activate-direkt"] #hero-title .hero-main-word {
+  display:block; color:var(--yellow); font-weight:800; text-transform:uppercase;
+}
+body[data-hero-design="activate-direkt"] #start .hero-facts {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  margin:18px 0 20px; font-size:1rem; font-weight:600; line-height:1.5;
+}
+body[data-hero-design="activate-direkt"] #start .hero-facts p {
+  display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap;
+  gap:0 10px; max-width:100%; margin:0;
+}
+body[data-hero-design="activate-direkt"] #start .hero-facts span {
+  display:inline; margin:0; color:var(--ink); font-size:inherit; font-weight:inherit;
+}
+body[data-hero-design="activate-direkt"] #start .hero-facts>p:first-child span::before {
+  content:'·'; color:var(--yellow); margin-right:10px;
+}
+body[data-hero-design="activate-direkt"] #start .hero-price {text-align:center}
+body[data-hero-design="activate-direkt"] #start .hero-price strong {
+  font-family:inherit; font-size:inherit; font-weight:inherit; letter-spacing:0;
+}
+body[data-hero-design="activate-direkt"] #start .primary {
+  width:min(100%,15rem); min-height:58px; padding:16px 12px; margin:0 auto;
+  border-radius:3px; font-size:.8125rem; gap:8px; box-shadow:none;
+}
+body[data-hero-design="activate-direkt"] .hero-proof {
+  padding:24px 20px; text-align:center; background:var(--ground);
+}
+body[data-hero-design="activate-direkt"] .hero-proof .brand-line {
+  margin:0 0 12px; font-size:.875rem; line-height:1.5; font-weight:600;
+  letter-spacing:0; text-transform:none; color:var(--ink);
+}
+body[data-hero-design="activate-direkt"] .hero-proof .hero-rating {
+  padding:0; min-height:32px; background:transparent; color:var(--ink); border-radius:0;
+}
+body[data-hero-design="activate-direkt"] .hero-proof .hero-rating>span:last-child {border:0}
+@media(max-width:359px) {
+  body[data-hero-design="activate-direkt"] #start .hero-copy {padding-inline:16px}
+  body[data-hero-design="activate-direkt"] #hero-title {font-size:2rem}
+  body[data-hero-design="activate-direkt"] #hero-title .hero-intro {font-size:1.5rem}
+  body[data-hero-design="activate-direkt"] #start .hero-facts {font-size:.9375rem}
+}
+
